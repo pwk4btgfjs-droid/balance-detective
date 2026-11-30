@@ -1,0 +1,2948 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+
+/* =========================================
+   01. DESIGN SYSTEM
+   DIGITAL ARCHIVE / GRAN
+   ========================================= */
+
+:root {
+    --sky: #D7E6F3;
+    --sky-light: #E5EFF7;
+    --ice: #C7D9E7;
+
+    --ink: #14283F;
+    --navy: #101F33;
+    --navy-light: #203851;
+
+    --blue: #2458B5;
+    --blue-light: #9CBFE4;
+    --blue-muted: #52779E;
+
+    --paper: #F5F3ED;
+    --paper-blue: #B9D2EA;
+    --white: #FFFFFF;
+
+    --muted: #435E79;
+    --line: #AABFD4;
+
+    --success: #285D48;
+    --danger: #963C47;
+
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Golos Text", Arial, sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+
+    --gutter: clamp(24px, 7vw, 110px);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+
+    --paper-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.10' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   02. RESET
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--sky);
+    color: var(--ink);
+
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+[hidden],
+.screen:not(.active) {
+    display: none !important;
+}
+
+::selection {
+    background: var(--blue);
+    color: var(--white);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+summary {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid #679BE0;
+    outline-offset: 5px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: clamp(50px, 8vw, 120px);
+    letter-spacing: -.055em;
+}
+
+h2 {
+    font-size: clamp(34px, 4vw, 64px);
+    letter-spacing: -.04em;
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 29px;
+    letter-spacing: -.025em;
+}
+
+p + p {
+    margin-top: 15px;
+}
+
+/* Убираем старый декоративный кристалл */
+
+.hero-visual,
+.diamond,
+.brand-icon,
+.final-seal {
+    display: none !important;
+}
+
+
+/* =========================================
+   03. HEADER
+   ========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    min-height: 74px;
+    padding: 15px 5%;
+
+    background: rgba(215, 230, 243, .96);
+    border-bottom: 1px solid var(--line);
+
+    backdrop-filter: blur(15px);
+}
+
+.brand-text {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.brand-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 37px;
+    letter-spacing: -.075em;
+    line-height: 1;
+
+    text-transform: lowercase;
+}
+
+.brand-name::after {
+    content: ".";
+}
+
+.brand-description {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.header-status {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .035em;
+
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--blue);
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   04. MAIN SCREEN
+   ========================================= */
+
+.intro-container {
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.hero {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 175px;
+    gap: 20px 60px;
+
+    padding: 65px var(--gutter) 70px;
+
+    background: var(--sky);
+}
+
+.hero-label {
+    grid-column: 1 / -1;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .025em;
+    color: var(--muted);
+}
+
+.hero-title {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(64px, 10.1vw, 165px);
+    line-height: .80;
+    letter-spacing: -.065em;
+
+    color: var(--ink);
+}
+
+.hero-title span {
+    display: block;
+
+    margin-top: 16px;
+
+    font-style: italic;
+    font-weight: 400;
+    font-size: .92em;
+    line-height: .96;
+
+    color: var(--ink);
+}
+
+.hero-subtitle {
+    grid-column: 2;
+    grid-row: 2;
+
+    align-self: end;
+
+    max-width: 175px;
+    margin: 0;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--muted);
+}
+
+.hero::after {
+    content: "DOSSIER / 001 \A 03 CASES \A JAN - FEB";
+
+    grid-column: 2;
+    grid-row: 3;
+
+    align-self: end;
+
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+
+    white-space: pre-line;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   05. ARCHIVE LABELS
+   ========================================= */
+
+.section-label {
+    display: block;
+
+    margin-bottom: 20px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: .045em;
+
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   06. STORY AS A PHYSICAL DOSSIER
+   ========================================= */
+
+.story-section {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 18px;
+
+    margin: 0 65px 0 0;
+    padding: 80px 55px 85px var(--gutter);
+
+    background: var(--blue);
+}
+
+/* Белый лист внутри синей папки */
+
+.story-section::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    top: 22px;
+    right: 25px;
+    bottom: 155px;
+    left: 23%;
+
+    background-color: var(--paper);
+
+    background-image:
+        radial-gradient(
+            circle,
+            var(--blue) 0 6px,
+            transparent 7px
+        ),
+        linear-gradient(
+            90deg,
+            transparent 53px,
+            rgba(20, 40, 63, .22) 53px 54px,
+            transparent 54px
+        ),
+        var(--paper-texture);
+
+    background-size:
+        54px 105px,
+        100% 100%,
+        180px 180px;
+
+    background-repeat:
+        repeat-y,
+        no-repeat,
+        repeat;
+
+    box-shadow: 2px 6px 15px rgba(10, 25, 50, .15);
+}
+
+/* Выступающая вкладка папки */
+
+.story-section::after {
+    content: "Материалы дела / 001";
+
+    position: absolute;
+    top: 35px;
+    right: -44px;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    min-height: 230px;
+
+    padding: 25px 8px;
+
+    background: var(--blue-light);
+    color: var(--ink);
+
+    border-radius: 0 24px 24px 0;
+
+    writing-mode: vertical-rl;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 21px;
+}
+
+.story-section > .section-label {
+    grid-column: 5 / -1;
+    justify-self: end;
+
+    padding: 6px 12px;
+    margin: 0 12px 30px 0;
+
+    border: 1px solid var(--blue);
+    color: var(--blue);
+
+    transform: rotate(-2deg);
+}
+
+.story-section > h2 {
+    grid-column: 5 / 12;
+
+    font-size: clamp(40px, 5.2vw, 84px);
+    font-style: italic;
+    font-weight: 400;
+
+    margin-bottom: 35px;
+}
+
+.story-section > p {
+    grid-column: 5 / 12;
+
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.35;
+    color: #233446;
+}
+
+.story-section > p + p {
+    margin-top: 18px;
+}
+
+
+/* Служебная записка поверх основного листа */
+
+.director-message {
+    position: relative;
+
+    grid-column: 2 / 11;
+
+    margin-top: 50px;
+    padding: 42px 45px;
+
+    background-color: var(--paper-blue);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+
+    box-shadow: 4px 8px 18px rgba(10, 25, 50, .14);
+}
+
+.director-message::before {
+    content: "INTERNAL / 001";
+
+    position: absolute;
+    top: 17px;
+    right: 20px;
+
+    padding: 4px 9px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--blue);
+
+    border: 1px solid var(--blue);
+
+    transform: rotate(3deg);
+}
+
+.message-label {
+    max-width: 65%;
+    margin-bottom: 24px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.director-message blockquote {
+    max-width: 900px;
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(26px, 3.2vw, 44px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.message-signature {
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px dashed rgba(20, 40, 63, .3);
+
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* Небольшой отдельный лист с заданием */
+
+.story-section > .mission {
+    position: relative;
+
+    grid-column: 7 / -1;
+
+    z-index: 2;
+
+    margin-top: 16px;
+    padding: 25px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    transform: rotate(1.5deg);
+
+    box-shadow: 3px 4px 14px rgba(10, 25, 50, .2);
+}
+
+
+/* =========================================
+   07. ARCHIVE INDEX
+   ========================================= */
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    margin: 55px var(--gutter) 0;
+    padding: 30px 0;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.stat-card {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+
+    padding: 0 20px;
+
+    border-left: 1px solid var(--line);
+}
+
+.stat-card:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.stat-number {
+    font-family: var(--serif);
+    font-size: clamp(45px, 6vw, 90px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.06em;
+}
+
+.stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   08. RULES / READING ROOM
+   ========================================= */
+
+.rules-section {
+    margin: 0 var(--gutter);
+    padding: 80px 0;
+}
+
+.rules-section h2 {
+    font-style: italic;
+}
+
+.rules-list {
+    list-style: none;
+}
+
+.rule-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+
+    padding: 26px 0;
+
+    border-top: 1px solid var(--line);
+}
+
+.rule-item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.rule-number {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--blue);
+}
+
+.rule-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+}
+
+.rule-content h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 31px;
+}
+
+.rule-content p {
+    max-width: 550px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.rules-note {
+    max-width: 750px;
+
+    margin-top: 24px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   09. PHYSICAL CASE FOLDERS
+   ========================================= */
+
+.cases-preview {
+    margin: 0 var(--gutter);
+    padding: 50px 0 80px;
+
+    border-top: 1px solid var(--line);
+}
+
+.cases-preview > h2 {
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.case-preview-grid {
+    display: grid;
+    gap: 36px;
+
+    padding-right: 35px;
+}
+
+.case-preview-card,
+.case-preview-card.locked {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr) 180px;
+    gap: 14px 25px;
+
+    align-items: center;
+
+    min-height: 180px;
+    padding: 35px;
+
+    background: var(--blue);
+    color: var(--white);
+
+    border-radius: 2px 0 0 2px;
+
+    transition:
+        transform .5s var(--ease),
+        background .5s var(--ease);
+}
+
+/* Вкладки архивных папок */
+
+.case-preview-card::after {
+    content: "01";
+
+    position: absolute;
+    right: -35px;
+    top: 16px;
+
+    width: 35px;
+    height: 100px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--blue);
+
+    border-radius: 0 22px 22px 0;
+
+    font-family: var(--serif);
+    font-size: 25px;
+}
+
+.case-preview-card:nth-child(2) {
+    background: #52779E;
+    margin-left: 4%;
+}
+
+.case-preview-card:nth-child(2)::after {
+    content: "02";
+    background: #52779E;
+}
+
+.case-preview-card:nth-child(3) {
+    background: var(--navy);
+    margin-left: 8%;
+}
+
+.case-preview-card:nth-child(3)::after {
+    content: "03";
+    background: var(--navy);
+}
+
+.case-preview-card:hover {
+    transform: translateX(8px);
+}
+
+/* Бумажная маркировка на папке */
+
+.case-preview-top {
+    grid-row: 1 / span 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    align-self: start;
+
+    padding: 12px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    color: var(--ink);
+
+    transform: rotate(-2deg);
+}
+
+.case-preview-top span:last-child {
+    padding-top: 8px;
+
+    border-top: 1px dashed var(--line);
+
+    font-size: 17px;
+}
+
+.case-preview-card h3 {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.2vw, 65px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: .95;
+}
+
+.case-preview-card p {
+    grid-column: 3;
+    align-self: end;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #E2EBF6;
+}
+
+.case-status {
+    grid-column: 3;
+    align-self: start;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #D0E0F2;
+}
+
+.case-status.available::before {
+    content: "● ";
+    color: var(--blue-light);
+}
+
+
+/* =========================================
+   10. BUTTONS
+   ========================================= */
+
+.start-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    margin: 0 var(--gutter);
+    padding: 30px 0 85px;
+
+    border-top: 1px solid var(--line);
+}
+
+.start-description {
+    max-width: 400px;
+
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    min-height: 58px;
+    padding: 17px 25px;
+
+    background: var(--blue);
+    color: var(--white);
+
+    border: 1px solid var(--blue);
+    border-radius: 0;
+
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        background .3s var(--ease),
+        color .3s var(--ease),
+        transform .3s var(--ease);
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.primary-button span {
+    font-family: var(--mono);
+    font-size: 23px;
+
+    transition: transform .3s var(--ease);
+}
+
+.primary-button:hover span {
+    transform: translateX(6px);
+}
+
+.primary-button:active {
+    transform: translateY(2px);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.secondary-button:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+
+/* =========================================
+   11. DARK ARCHIVE / CASE SCREEN
+   ========================================= */
+
+.case-screen {
+    background: var(--navy);
+    color: var(--paper);
+}
+
+.case-container,
+.final-container {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+
+    padding: 45px var(--gutter) 100px;
+}
+
+.case-screen .section-label {
+    color: var(--blue-light);
+}
+
+.investigation-progress {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.progress-label {
+    flex-shrink: 0;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--blue-light);
+}
+
+.progress-track {
+    flex: 1;
+    height: 2px;
+
+    background: #3A506C;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: var(--blue-light);
+
+    transition: width .8s var(--ease);
+}
+
+.case-heading {
+    padding: 20px 0 50px;
+
+    border-bottom: 1px solid #3A506C;
+}
+
+.case-heading h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(55px, 8vw, 125px);
+
+    line-height: .95;
+    letter-spacing: -.05em;
+}
+
+.case-subtitle {
+    margin-top: 24px;
+
+    font-family: var(--mono);
+    font-size: 12px;
+
+    color: var(--blue-light);
+}
+
+
+/* =========================================
+   12. CIRCUMSTANCES
+   ========================================= */
+
+.case-situation {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 16px 70px;
+
+    padding: 40px 0 55px;
+
+    border-bottom: 1px solid #3A506C;
+}
+
+.case-situation > .section-label {
+    grid-column: 1 / -1;
+}
+
+.case-situation > h2 {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+
+    font-style: italic;
+}
+
+.case-situation > p {
+    grid-column: 2;
+
+    margin: 0;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.35;
+
+    color: #D9E5F0;
+}
+
+
+/* =========================================
+   13. ACCOUNTING DRAFT
+   ========================================= */
+
+.accounting-record {
+    position: relative;
+
+    margin: 45px 0 65px;
+    padding: 35px;
+
+    background-color: var(--paper-blue);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+}
+
+.accounting-record::before {
+    content: "";
+
+    position: absolute;
+    top: -10px;
+    left: 35px;
+
+    width: 95px;
+    height: 23px;
+
+    background: rgba(229, 239, 247, .65);
+
+    transform: rotate(-4deg);
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink);
+}
+
+.record-status {
+    padding: 6px 11px;
+
+    border: 1px solid var(--blue);
+    color: var(--blue);
+
+    transform: rotate(-2deg);
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   14. FINANCIAL TABLES / PAPER
+   ========================================= */
+
+.financial-table {
+    width: 100%;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+}
+
+.financial-table th,
+.financial-table td {
+    padding: 15px 18px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    border-bottom: 1px solid rgba(20, 40, 63, .18);
+}
+
+.financial-table thead th {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+
+    border-bottom: 2px solid var(--ink);
+}
+
+.financial-table td:not(:first-child),
+.financial-table th:not(:first-child) {
+    text-align: right;
+}
+
+.financial-table td:not(:first-child) {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.financial-table tbody tr:hover {
+    background: rgba(156, 191, 228, .24);
+}
+
+.financial-table tfoot,
+.financial-table .total-row {
+    background: rgba(156, 191, 228, .42);
+
+    border-top: 1px solid var(--ink);
+    font-weight: 600;
+}
+
+.comparison-table td:nth-child(2) {
+    color: var(--muted);
+}
+
+.comparison-table td:last-child {
+    font-weight: 600;
+    color: var(--blue);
+}
+
+
+/* =========================================
+   15. EVIDENCE FOLDER
+   ========================================= */
+
+.evidence-section {
+    position: relative;
+
+    margin: 50px 30px 60px 0;
+    padding: 35px;
+
+    background: var(--blue);
+
+    border-radius: 3px 0 0 3px;
+}
+
+/* Боковая вкладка архивной папки */
+
+.evidence-section::after {
+    content: "Документы";
+
+    position: absolute;
+
+    top: 20px;
+    right: -34px;
+
+    width: 34px;
+    height: 165px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--blue-light);
+    color: var(--ink);
+
+    border-radius: 0 22px 22px 0;
+
+    writing-mode: vertical-rl;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+}
+
+.evidence-section .section-label {
+    color: #DAE9FC;
+}
+
+.evidence-section > h2 {
+    color: var(--white);
+    font-style: italic;
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   16. ARCHIVAL DOCUMENT
+   ========================================= */
+
+.evidence-card {
+    position: relative;
+
+    min-width: 0;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+
+    box-shadow: 3px 5px 12px rgba(10, 25, 50, .13);
+
+    transition:
+        transform .4s var(--ease),
+        box-shadow .4s var(--ease);
+}
+
+.evidence-card:nth-child(2) {
+    margin-left: 9%;
+
+    background-color: var(--paper-blue);
+}
+
+.evidence-card:not([open]):hover {
+    transform: translateY(-4px) rotate(-.35deg);
+
+    box-shadow: 4px 9px 16px rgba(10, 25, 50, .2);
+}
+
+.evidence-summary {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    min-height: 140px;
+
+    padding: 35px 30px 35px 65px;
+
+    list-style: none;
+}
+
+.evidence-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Перфорация по левому краю листа */
+
+.evidence-summary::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 42px;
+
+    border-right: 1px solid rgba(20, 40, 63, .2);
+
+    background-image:
+        radial-gradient(
+            circle,
+            var(--blue) 0 5px,
+            transparent 6px
+        );
+
+    background-size: 42px 65px;
+}
+
+.document-icon {
+    display: none;
+}
+
+.document-name {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+
+    font-size: clamp(27px, 3.5vw, 50px);
+    line-height: 1;
+}
+
+.document-name small {
+    width: fit-content;
+
+    padding: 4px 9px;
+
+    border: 1px solid var(--blue);
+
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 400;
+
+    color: var(--blue);
+
+    transform: rotate(-2deg);
+}
+
+.document-toggle {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid rgba(20, 40, 63, .4);
+
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--ink);
+
+    transition:
+        background .3s var(--ease),
+        color .3s var(--ease);
+}
+
+.evidence-card[open] .document-toggle {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+
+/* =========================================
+   17. DOCUMENT CONTENT
+   ========================================= */
+
+.document-content {
+    position: relative;
+
+    margin: 0 30px 30px 65px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(20, 40, 63, .3);
+
+    overflow-x: auto;
+}
+
+.document-content h3 {
+    margin-bottom: 25px;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 30px;
+}
+
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px dashed rgba(20, 40, 63, .3);
+}
+
+.document-header h3 {
+    margin: 0;
+}
+
+.document-header > span {
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.document-data {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 1.5fr;
+    gap: 14px 25px;
+
+    align-items: baseline;
+}
+
+.document-data dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.document-data dd {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.document-data .document-amount {
+    font-family: var(--serif);
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: 500;
+    letter-spacing: -.045em;
+}
+
+.document-stamp {
+    width: fit-content;
+
+    margin: 35px 4px 10px auto;
+    padding: 7px 12px;
+
+    border: 2px solid var(--blue);
+
+    color: var(--blue);
+
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+
+    transform: rotate(-4deg);
+}
+
+.document-content > p {
+    margin-bottom: 20px;
+
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+.document-content .financial-table {
+    background: transparent;
+}
+
+.stone-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.stone-list span {
+    padding: 6px 9px;
+
+    background: rgba(36, 88, 181, .09);
+
+    font-family: var(--mono);
+    font-size: 12px;
+
+    border: 1px solid rgba(36, 88, 181, .25);
+}
+
+.evidence-fact {
+    transition: background .4s var(--ease);
+}
+
+/* Эффект выделения маркером */
+
+.is-highlighted {
+    padding: 5px 8px;
+
+    background: rgba(80, 146, 216, .28);
+
+    box-shadow: inset 0 -2px var(--blue);
+    color: var(--ink);
+}
+
+
+/* =========================================
+   18. ANSWER FORM
+   ========================================= */
+
+.task-section {
+    position: relative;
+
+    margin: 40px 0;
+    padding: 40px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+
+    border-top: 6px solid var(--blue-light);
+}
+
+.case-screen .task-section .section-label {
+    color: var(--blue);
+}
+
+.task-section > h2 {
+    font-style: italic;
+}
+
+.case-form {
+    display: grid;
+    gap: 30px;
+}
+
+.question {
+    min-width: 0;
+
+    padding-bottom: 25px;
+
+    border: none;
+    border-bottom: 1px solid var(--line);
+}
+
+.question legend,
+.question > label:not(.answer-option) {
+    display: block;
+
+    margin-bottom: 20px;
+
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 50px;
+
+    padding: 14px 8px;
+
+    border-bottom: 1px solid rgba(20, 40, 63, .15);
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background .3s var(--ease),
+        padding .3s var(--ease);
+}
+
+.answer-option:hover {
+    padding-left: 14px;
+    background: rgba(156, 191, 228, .25);
+}
+
+.answer-option:has(input:checked) {
+    background: rgba(156, 191, 228, .55);
+}
+
+.answer-option:has(input:disabled) {
+    cursor: default;
+}
+
+.answer-option input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--blue);
+}
+
+.question-hint {
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* Поле для числового заключения */
+
+.money-input {
+    display: flex;
+    align-items: center;
+
+    max-width: 460px;
+
+    border-bottom: 1px solid var(--ink);
+}
+
+.money-input input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 18px 5px;
+
+    background: transparent;
+    color: var(--blue);
+
+    border: none;
+    outline: none;
+
+    font-family: var(--mono);
+    font-size: 25px;
+}
+
+.money-input input::placeholder {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.money-input input:focus-visible {
+    outline: none;
+}
+
+.money-input:focus-within {
+    border-bottom: 2px solid var(--blue);
+}
+
+.money-input > span {
+    padding: 0 10px;
+
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--blue);
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.check-button {
+    justify-self: start;
+}
+
+.primary-button:disabled {
+    background: var(--ice);
+    color: var(--muted);
+    border-color: var(--line);
+}
+
+
+/* =========================================
+   19. FEEDBACK
+   ========================================= */
+
+.field-feedback {
+    margin-top: 15px;
+
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.field-feedback:empty {
+    display: none;
+}
+
+.field-feedback.correct {
+    padding: 14px 16px;
+
+    background: #E0EDE4;
+    color: var(--success);
+
+    border-left: 2px solid var(--success);
+}
+
+.field-feedback.incorrect {
+    padding: 14px 16px;
+
+    background: #F0DDDF;
+    color: var(--danger);
+
+    border-left: 2px solid var(--danger);
+}
+
+
+/* =========================================
+   20. INVESTIGATION RESULTS
+   ========================================= */
+
+.analysis-panel {
+    padding: 45px 0 25px;
+
+    border-top: 1px solid #3A506C;
+}
+
+.analysis-panel > h2 {
+    max-width: 1050px;
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+
+    font-size: clamp(40px, 5.5vw, 80px);
+    line-height: 1.05;
+}
+
+.analysis-panel > h3 {
+    margin: 35px 0 20px;
+
+    font-size: 32px;
+}
+
+.analysis-panel > p {
+    max-width: 900px;
+
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.4;
+
+    color: #D9E5F0;
+}
+
+.theory-tag {
+    display: inline-block;
+
+    margin-bottom: 25px;
+    padding: 6px 12px;
+
+    border: 1px solid var(--blue-light);
+
+    font-family: var(--mono);
+    font-size: 10px;
+
+    color: var(--blue-light);
+}
+
+
+/* =========================================
+   21. CALCULATION SHEETS
+   ========================================= */
+
+.calculation-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 15px 30px;
+
+    margin: 30px 0;
+    padding: 28px 30px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+}
+
+.calculation-card > span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.calculation-card strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+
+    font-family: var(--serif);
+    font-size: clamp(40px, 6.5vw, 90px);
+    font-weight: 400;
+    letter-spacing: -.055em;
+
+    color: var(--ink);
+}
+
+.calculation-card:nth-of-type(even) {
+    background-color: var(--paper-blue);
+}
+
+.formula {
+    font-family: var(--mono);
+    font-size: 14px;
+}
+
+.calculation-card .formula {
+    color: var(--blue);
+}
+
+.accounting-impact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    margin: 30px 0;
+
+    background-color: var(--paper-blue);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+}
+
+.impact-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 25px;
+
+    border-right: 1px dashed rgba(20, 40, 63, .3);
+}
+
+.impact-card:last-child {
+    border-right: none;
+}
+
+.impact-card span {
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.impact-card strong {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.5vw, 48px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+
+/* Учебная записка */
+
+.learning-note {
+    position: relative;
+
+    max-width: 900px;
+
+    margin: 40px 0;
+    padding: 35px;
+
+    background-color: var(--paper-blue);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+}
+
+.learning-note::before {
+    content: "NOTE";
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    padding: 3px 8px;
+
+    border: 1px solid var(--blue);
+
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--blue);
+}
+
+.learning-note h3 {
+    margin-bottom: 15px;
+    font-style: italic;
+    font-size: 35px;
+}
+
+.learning-note p {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+.next-button {
+    background: var(--blue-light);
+    border-color: var(--blue-light);
+    color: var(--ink);
+}
+
+.next-button:hover:not(:disabled) {
+    background: var(--paper);
+    border-color: var(--paper);
+}
+
+
+/* =========================================
+   22. INVENTORY REGISTER
+   ========================================= */
+
+.inventory-visual {
+    margin: 35px 0;
+    padding: 30px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    color: var(--ink);
+}
+
+.inventory-visual h3 {
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.stone {
+    display: grid;
+    place-items: center;
+
+    min-height: 65px;
+
+    border: 1px solid var(--line);
+
+    font-family: var(--mono);
+    font-size: 14px;
+
+    transition:
+        background .3s var(--ease),
+        transform .3s var(--ease);
+}
+
+/* Убираем символы бриллиантов */
+
+.stone span {
+    display: none;
+}
+
+.stone.sold {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+}
+
+.stone.remaining {
+    background: var(--paper-blue);
+    color: var(--ink);
+}
+
+.stone:hover {
+    transform: translateY(-3px);
+}
+
+.inventory-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin: 22px 0;
+
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.legend-sold::before,
+.legend-remaining::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+
+    margin-right: 8px;
+}
+
+.legend-sold::before {
+    background: var(--blue);
+}
+
+.legend-remaining::before {
+    background: var(--paper-blue);
+}
+
+.inventory-value-bar {
+    display: flex;
+
+    height: 36px;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+}
+
+.sold-value,
+.remaining-value {
+    display: grid;
+    place-items: center;
+
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.sold-value {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.remaining-value {
+    background: var(--paper-blue);
+    color: var(--ink);
+}
+
+
+/* =========================================
+   23. FINAL DOSSIER
+   ========================================= */
+
+.final-screen {
+    background: var(--sky);
+    color: var(--ink);
+}
+
+.final-heading {
+    padding: 40px 0 60px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.final-heading h1 {
+    max-width: 1150px;
+
+    font-size: clamp(55px, 9vw, 125px);
+    font-weight: 300;
+    line-height: .95;
+}
+
+.final-heading p {
+    max-width: 650px;
+
+    margin-top: 30px;
+    color: var(--muted);
+}
+
+
+/* Итоговое заключение на бумаге */
+
+.score-section {
+    position: relative;
+
+    margin-top: 45px;
+    padding: 40px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+
+    border-left: 8px solid var(--blue);
+}
+
+.score-section::after {
+    content: "FILE CLOSED";
+
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    padding: 7px 10px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+
+    color: var(--blue);
+    border: 1px solid var(--blue);
+
+    transform: rotate(-4deg);
+}
+
+.score-circle {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    margin: 20px 0 25px;
+}
+
+#score-value {
+    font-family: var(--serif);
+    font-size: clamp(100px, 15vw, 200px);
+    font-weight: 300;
+    line-height: .9;
+    letter-spacing: -.065em;
+}
+
+.score-total {
+    font-family: var(--serif);
+    font-size: 50px;
+    font-style: italic;
+
+    color: var(--muted);
+}
+
+#score-title {
+    font-style: italic;
+}
+
+#score-description {
+    color: var(--muted);
+}
+
+.score-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    margin-top: 30px;
+
+    border-top: 1px solid var(--line);
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 25px 15px 0;
+}
+
+.score-item span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.score-item strong {
+    font-family: var(--mono);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   24. TIMELINE
+   ========================================= */
+
+.timeline-section,
+.final-report,
+.knowledge-section {
+    padding: 60px 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.timeline-section > h2,
+.final-report > h2,
+.knowledge-section > h2 {
+    font-style: italic;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 30px;
+
+    padding: 25px 0;
+
+    border-top: 1px solid var(--line);
+}
+
+.timeline-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.timeline-content h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.timeline-content p {
+    max-width: 700px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   25. FINAL REPORT
+   ========================================= */
+
+.final-report {
+    margin-top: 45px;
+    padding: 40px;
+
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+}
+
+.report-note {
+    margin-top: 20px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.knowledge-card {
+    padding-top: 20px;
+
+    border-top: 1px solid var(--line);
+}
+
+.knowledge-number {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 60px;
+    font-weight: 400;
+
+    color: var(--blue);
+}
+
+.knowledge-card h3 {
+    margin-bottom: 16px;
+
+    font-family: var(--serif);
+    font-size: 30px;
+}
+
+.knowledge-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.discussion-section {
+    margin-top: 45px;
+    padding: 40px;
+
+    background: var(--blue);
+    color: var(--white);
+}
+
+.discussion-section .section-label {
+    color: var(--blue-light);
+}
+
+.discussion-section h2 {
+    font-style: italic;
+}
+
+.discussion-answer {
+    margin-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, .4);
+}
+
+.discussion-answer summary {
+    padding: 18px 0;
+
+    font-family: var(--mono);
+    font-size: 12px;
+
+    color: var(--white);
+}
+
+.discussion-answer p {
+    padding-bottom: 15px;
+
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.final-message {
+    margin: 40px 0;
+}
+
+#restart-game {
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   26. FOOTER
+   ========================================= */
+
+.footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 50px;
+
+    padding: 40px var(--gutter);
+
+    background: var(--sky);
+    color: var(--ink);
+
+    border-top: 1px solid var(--line);
+}
+
+.footer-brand {
+    font-size: 0;
+}
+
+.footer-brand::after {
+    content: "баланс под подозрением";
+
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+}
+
+.footer p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.footer-note {
+    grid-column: 2;
+}
+
+
+/* =========================================
+   27. TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr) 130px;
+        gap: 20px 30px;
+    }
+
+    .story-section {
+        padding-left: 35px;
+        column-gap: 12px;
+    }
+
+    .story-section::before {
+        left: 12%;
+    }
+
+    .story-section > h2,
+    .story-section > p {
+        grid-column: 4 / 12;
+    }
+
+    .director-message {
+        grid-column: 1 / 12;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .case-preview-card,
+    .case-preview-card.locked {
+        grid-template-columns: 100px 1fr;
+    }
+
+    .case-preview-card h3 {
+        grid-row: auto;
+    }
+
+    .case-preview-card p,
+    .case-status {
+        grid-column: 2;
+    }
+
+    .case-situation {
+        gap: 20px 35px;
+    }
+
+    .document-data {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .accounting-impact {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-card {
+        border-right: none;
+        border-bottom: 1px dashed var(--line);
+    }
+}
+
+
+/* =========================================
+   28. MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+    :root {
+        --gutter: 22px;
+    }
+
+    .header {
+        padding: 14px 20px;
+        min-height: 65px;
+    }
+
+    .brand-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .brand-name {
+        font-size: 29px;
+    }
+
+    .brand-description,
+    .header-status {
+        font-size: 8px;
+    }
+
+    .hero {
+        display: block;
+
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .hero-label {
+        margin-bottom: 35px;
+        font-size: 9px;
+    }
+
+    .hero-title {
+        font-size: clamp(45px, 12vw, 78px);
+    }
+
+    .hero-title span {
+        margin-top: 10px;
+    }
+
+    .hero-subtitle {
+        max-width: 100%;
+        margin-top: 25px;
+    }
+
+    .hero::after {
+        display: none;
+    }
+
+    /* Упрощаем многослойность на телефоне */
+
+    .story-section {
+        display: block;
+
+        margin-right: 24px;
+        padding: 28px 18px;
+    }
+
+    .story-section::before {
+        display: none;
+    }
+
+    .story-section::after {
+        right: -24px;
+        width: 24px;
+
+        min-height: 160px;
+        padding: 12px 3px;
+
+        font-size: 15px;
+    }
+
+    .story-section > .section-label {
+        width: fit-content;
+
+        margin: 0 0 0 auto;
+
+        color: var(--white);
+        border-color: var(--white);
+    }
+
+    .story-section > h2 {
+        margin: 15px 0 0;
+        padding: 25px 20px 12px;
+
+        background: var(--paper);
+        font-size: 43px;
+    }
+
+    .story-section > p {
+        padding: 10px 20px;
+        margin: 0;
+
+        background: var(--paper);
+        font-size: 21px;
+    }
+
+    .story-section > p + p {
+        margin: 0;
+    }
+
+    .director-message {
+        margin-top: 20px;
+        padding: 45px 20px 25px;
+    }
+
+    .director-message::before {
+        font-size: 8px;
+    }
+
+    .director-message blockquote {
+        font-size: 28px;
+    }
+
+    .story-section > .mission {
+        margin: 15px 0 0 15px;
+        padding: 20px;
+        font-size: 11px;
+    }
+
+    .game-stats {
+        margin-top: 30px;
+    }
+
+    .stat-card {
+        padding: 0 10px;
+    }
+
+    .stat-number {
+        font-size: 47px;
+    }
+
+    .stat-label {
+        font-size: 8px;
+    }
+
+    .rules-section,
+    .cases-preview {
+        padding: 45px 0;
+    }
+
+    .rule-item {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .rule-number {
+        font-size: 32px;
+    }
+
+    .rule-content {
+        display: block;
+    }
+
+    .rule-content h3 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .case-preview-grid {
+        padding-right: 20px;
+        gap: 20px;
+    }
+
+    .case-preview-card,
+    .case-preview-card.locked {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 25px;
+
+        min-height: 200px;
+    }
+
+    .case-preview-card:nth-child(2),
+    .case-preview-card:nth-child(3) {
+        margin-left: 0;
+    }
+
+    .case-preview-card::after {
+        right: -20px;
+
+        width: 20px;
+        height: 70px;
+
+        font-size: 15px;
+    }
+
+    .case-preview-top {
+        align-self: flex-start;
+    }
+
+    .case-preview-card h3 {
+        font-size: 39px;
+    }
+
+    .case-preview-card p,
+    .case-status {
+        align-self: flex-start;
+    }
+
+    .start-section {
+        display: block;
+        padding-bottom: 45px;
+    }
+
+    .start-description {
+        margin-bottom: 20px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .case-container,
+    .final-container {
+        padding-top: 25px;
+        padding-bottom: 50px;
+    }
+
+    .case-heading h1 {
+        font-size: 56px;
+    }
+
+    .case-situation {
+        display: block;
+    }
+
+    .case-situation > p {
+        font-size: 22px;
+        margin-top: 15px;
+    }
+
+    .accounting-record,
+    .task-section,
+    .inventory-visual,
+    .score-section,
+    .final-report {
+        padding: 20px;
+    }
+
+    .financial-table {
+        font-size: 12px;
+    }
+
+    .financial-table th,
+    .financial-table td {
+        padding: 12px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .financial-table td:not(:first-child) {
+        font-size: 11px;
+    }
+
+    .financial-table thead th {
+        font-size: 9px;
+    }
+
+    .stock-table {
+        min-width: 350px;
+    }
+
+    .evidence-section {
+        margin-right: 18px;
+        padding: 20px 12px;
+    }
+
+    .evidence-section::after {
+        right: -18px;
+
+        width: 18px;
+        height: 110px;
+
+        font-size: 13px;
+    }
+
+    .evidence-card:nth-child(2) {
+        margin-left: 0;
+    }
+
+    .evidence-summary {
+        min-height: 105px;
+        padding: 22px 15px 22px 38px;
+        gap: 12px;
+    }
+
+    .evidence-summary::before {
+        width: 25px;
+        background-size: 25px 55px;
+    }
+
+    .document-name {
+        font-size: 30px;
+    }
+
+    .document-toggle {
+        width: 26px;
+        height: 26px;
+    }
+
+    .document-content {
+        margin: 0 15px 20px 38px;
+    }
+
+    .document-data {
+        display: block;
+    }
+
+    .document-data dt {
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+
+    .document-data dd {
+        font-size: 21px;
+    }
+
+    .check-button {
+        justify-self: stretch;
+    }
+
+    .calculation-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        padding: 20px;
+    }
+
+    .calculation-card strong {
+        font-size: 50px;
+    }
+
+    .learning-note {
+        padding: 23px;
+    }
+
+    .inventory-grid {
+        gap: 5px;
+    }
+
+    .stone {
+        min-height: 45px;
+        font-size: 11px;
+    }
+
+    .score-section::after {
+        top: 13px;
+        right: 12px;
+        font-size: 8px;
+    }
+
+    .score-breakdown,
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .discussion-section {
+        padding: 25px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-note {
+        grid-column: 1;
+    }
+}
+
+
+/* =========================================
+   29. ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   FINAL TYPOGRAPHY & LAYOUT
+   ========================================= */
+
+
+/* 01. ШАПКА САЙТА */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-height: 74px;
+    padding: 20px 5%;
+
+    background: var(--sky);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand-name {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.5vw, 34px);
+    font-weight: 500;
+    font-style: italic;
+
+    letter-spacing: -0.035em;
+    text-transform: none;
+
+    color: var(--ink);
+}
+
+.brand-name::after {
+    content: none;
+}
+
+
+/* 02. ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    display: block;
+
+    padding: 85px var(--gutter) 90px;
+}
+
+/* Убираем правый столбец */
+
+.hero::after,
+.hero-subtitle {
+    display: none !important;
+    content: none;
+}
+
+/* Главный заголовок */
+
+.hero-title {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: clamp(60px, 10.5vw, 165px);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+}
+
+.hero-title span {
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: 0.92em;
+    font-weight: 400;
+    font-style: italic;
+}
+
+
+/* 03. ПОДВАЛ САЙТА */
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    padding: 75px 5% 65px;
+
+    background: var(--sky);
+    border-top: 1px solid var(--line);
+
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: var(--serif);
+    font-size: clamp(35px, 6vw, 90px);
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    text-transform: none;
+
+    color: var(--ink);
+}
+
+.footer-brand::after {
+    content: none;
+}
+
+.footer .footer-subtitle {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 0.03em;
+
+    color: var(--muted);
+}
+
+
+/* 04. МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 18px 22px;
+        min-height: 60px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 50px 22px 60px;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 11vw, 75px);
+    }
+
+    .footer {
+        padding: 45px 22px;
+        gap: 18px;
+    }
+
+    .footer-brand {
+        font-size: 39px;
+    }
+
+    .footer .footer-subtitle {
+        font-size: 10px;
+    }
+}
